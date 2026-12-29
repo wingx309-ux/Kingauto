@@ -1,21 +1,20 @@
-name: build
+name: Build
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ./*.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.4.1'
-      - run: gradle build
-        working-directory: kingauto
+          gradle-version: 9.4.1
+      - run: unzip -o kingauto-meteor.zip -d project
+      - run: gradle build -p project
       - uses: actions/upload-artifact@v4
         with:
-          name: kingauto-mod
-          path: kingauto/build/libs/*.jar
+          name: kingauto-jar
+          path: project/build/libs/*.jar
